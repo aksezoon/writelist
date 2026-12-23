@@ -1,5 +1,10 @@
 plugins { id 'com.android.application' version '8.5.2' }
 
+copy {
+    from 'MainActivity.java'
+    into 'src'
+}
+
 android {
     namespace 'com.example.textlink'
     compileSdk 34
@@ -13,8 +18,7 @@ android {
     sourceSets {
         main {
             manifest.srcFile 'AndroidManifest.xml'
-            java.srcDirs = ['.']
-            java.include 'MainActivity.java'
+            java.srcDirs = ['src']
         }
     }
 }
